@@ -126,20 +126,20 @@ section{position:relative}
 .escena.agarrado .seg{cursor:grabbing}
 .pista{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:rgba(42,29,22,.6);padding:8px 16px;border-radius:999px;font-size:15px;font-weight:500;white-space:nowrap;transition:opacity .4s;pointer-events:none}
 .escena.usada .pista{opacity:0}
-.ficha{position:absolute;z-index:40;left:50%;top:50%;width:min(560px,calc(100% - 32px));height:252px;transform:translate(-50%,-50%) scale(.92);opacity:0;visibility:hidden;transition:transform .35s cubic-bezier(.3,1.4,.5,1),opacity .25s,visibility .35s;background:var(--papel);color:var(--cafe);border-radius:24px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55);display:grid;grid-template-columns:190px 1fr;gap:22px;padding:24px 26px 22px 24px;align-items:center}
+.ficha{position:absolute;z-index:40;left:50%;top:50%;width:min(560px,calc(100% - 32px));height:280px;transform:translate(-50%,-50%) scale(.92);opacity:0;visibility:hidden;transition:transform .35s cubic-bezier(.3,1.4,.5,1),opacity .25s,visibility .35s;background:var(--papel);color:var(--cafe);border-radius:24px;box-shadow:0 30px 60px -20px rgba(0,0,0,.55);display:grid;grid-template-columns:190px 1fr;gap:28px;padding:30px 34px 30px 30px;align-items:center}
 .ficha.abierta{transform:translate(-50%,-50%);opacity:1;visibility:visible}
 .ficha__foto{width:190px;height:190px;border-radius:50%;overflow:hidden;background:var(--crema)}
 .ficha__foto img{width:100%;height:100%;object-fit:cover;transition:opacity .25s}
-.ficha__txt{display:grid;gap:6px;align-content:start;min-width:0;height:100%}
+.ficha__txt{display:grid;gap:8px;align-content:center;min-width:0}
 .ficha__kick{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--terra);white-space:nowrap}
-.ficha__nom{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.12;height:2.24em;overflow:hidden;display:flex;align-items:flex-end}
+.ficha__nom{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.2;height:1.2em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:28px}
 .ficha__desc{font-size:15px;line-height:1.45;height:2.9em;overflow:hidden}
 .chips{display:flex;flex-wrap:nowrap;gap:6px;height:44px;overflow:hidden}
 .chip{min-height:40px;padding:0 13px;border:2px solid var(--cafe);border-radius:12px;font-size:14px;font-weight:700;white-space:nowrap}
 .chip[aria-pressed=true]{background:var(--cafe);color:var(--papel)}
-.ficha__nav{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
+.ficha__nav{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
 .ficha__nav button{min-height:44px;font-weight:700;font-size:15px;padding:0 4px}
-.ficha__x{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:50%;font-size:20px;display:grid;place-items:center}
+.ficha__x{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;font-size:20px;display:grid;place-items:center}
 .wow__pie{width:100%;max-width:var(--max);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 28px}
 .wow__pie p{font-size:16px;max-width:60ch}
 .wow__pie b{font-family:var(--serif);font-weight:400;font-size:24px;display:block;line-height:1.25}
@@ -147,12 +147,12 @@ section{position:relative}
 .wow .btn--lleno{background:var(--crema);color:var(--cafe)}
 @media (hover:hover){.wow .btn:hover{color:var(--papel)}}
 @media (max-width:640px){
-  .ficha{top:auto;bottom:14px;transform:translate(-50%,20px);grid-template-columns:92px 1fr;grid-template-areas:"foto kick" "foto nom" "desc desc" "chips chips" "nav nav";grid-template-rows:auto 1fr auto auto auto;height:318px;column-gap:16px;row-gap:8px;padding:20px 18px 12px;align-items:start}
+  .ficha{top:auto;bottom:14px;transform:translate(-50%,20px);grid-template-columns:92px 1fr;grid-template-areas:"foto kick" "foto nom" "desc desc" "chips chips" "nav nav";grid-template-rows:auto auto auto auto auto;align-content:center;height:300px;column-gap:16px;row-gap:8px;padding:20px 20px 18px;align-items:center}
   .ficha.abierta{transform:translate(-50%,0)}
   .ficha__foto{grid-area:foto;width:92px;height:92px}
   .ficha__txt{display:contents}
   .ficha__kick{grid-area:kick;padding-top:6px;padding-right:40px}
-  .ficha__nom{grid-area:nom;font-size:23px;align-items:flex-start}
+  .ficha__nom{grid-area:nom;font-size:22px;padding-right:0;white-space:normal;height:2.4em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.2;align-self:start}
   .ficha__desc{grid-area:desc}
   .chips{grid-area:chips;overflow-x:auto;scrollbar-width:none}
   .ficha__nav{grid-area:nav}
