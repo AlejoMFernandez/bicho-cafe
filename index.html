@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bicho · Café de Especialidad · Palermo, Recoleta y Villa Pueyrredón</title>
+<meta name="description" content="Café de especialidad en Palermo, Recoleta y Villa Pueyrredón. Pedí y pasá a buscar, mirá la carta, el Bicho brunch y los horarios de los tres locales.">
+<meta property="og:image" content="https://bicho-cafe.vercel.app/img/og.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Bicho, café de especialidad: el nombre con un latte como punto de la i y el bichito">
+<meta property="og:url" content="https://bicho-cafe.vercel.app/">
+<meta property="og:title" content="Bicho · Café de Especialidad">
+<meta property="og:description" content="Pedí y pasá a buscar en Palermo, Recoleta y Villa Pueyrredón.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bicho · Café de Especialidad">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bicho-cafe.vercel.app/img/og.jpg?v=1">
+<meta name="theme-color" content="#F4EADA">
+<link rel="icon" href="img/favicon.png">
+<script>document.documentElement.classList.add(matchMedia('(prefers-reduced-motion: reduce)').matches?'sin-intro':'con-intro')</script>
+<link rel="preload" href="fonts/young-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/latte106.webp" as="image">
+<link rel="stylesheet" href="css/fuentes.css?v=1">
+<link rel="stylesheet" href="kit/kit.css?v=1">
+<link rel="stylesheet" href="kit/mapa.css?v=1">
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bichito" viewBox="0 0 140 110">
+    <g class="cuerpo">
+      <path class="antena" d="M96 40 C 94 24, 88 14, 80 8" fill="none" stroke="#5E3A26" stroke-width="4" stroke-linecap="round"/>
+      <circle class="antena" cx="79" cy="7" r="6" fill="#5E3A26"/>
+      <path class="antena d" d="M108 42 C 114 26, 120 16, 128 12" fill="none" stroke="#5E3A26" stroke-width="4" stroke-linecap="round"/>
+      <circle class="antena d" cx="129" cy="11" r="6" fill="#5E3A26"/>
+      <line class="pata" x1="30" y1="78" x2="24" y2="100" stroke="#5E3A26" stroke-width="5" stroke-linecap="round"/>
+      <line class="pata b" x1="48" y1="82" x2="46" y2="104" stroke="#5E3A26" stroke-width="5" stroke-linecap="round"/>
+      <line class="pata" x1="66" y1="82" x2="70" y2="104" stroke="#5E3A26" stroke-width="5" stroke-linecap="round"/>
+      <ellipse cx="46" cy="66" rx="40" ry="24" fill="#6B3F2A"/>
+      <path d="M30 46 C 24 58, 24 76, 30 88 M50 42 C 44 56, 44 78, 50 90" fill="none" stroke="#F4E4CC" stroke-width="5" stroke-linecap="round" opacity=".9"/>
+      <circle cx="102" cy="64" r="30" fill="#F7EBD9" stroke="#5E3A26" stroke-width="4"/>
+      <ellipse cx="96" cy="58" rx="4.4" ry="6" fill="#2A1D16"/><ellipse cx="114" cy="58" rx="4.4" ry="6" fill="#2A1D16"/>
+      <circle cx="97.6" cy="55.6" r="1.6" fill="#fff"/><circle cx="115.6" cy="55.6" r="1.6" fill="#fff"/>
+      <ellipse cx="88" cy="72" rx="6" ry="4" fill="#E9A38A" opacity=".8"/><ellipse cx="122" cy="72" rx="5" ry="4" fill="#E9A38A" opacity=".8"/>
+      <path d="M97 72 Q 105 84, 114 72 Z" fill="#7A2E1C" stroke="#5E3A26" stroke-width="2.5" stroke-linejoin="round"/>
+    </g>
+  </symbol>
+  <symbol id="cabeza" viewBox="30 26 80 80">
+    <g class="antenas"><path d="M54 34 C 50 20, 44 10, 36 4" fill="none" stroke="#2A1D16" stroke-width="4.5" stroke-linecap="round"/><circle cx="35" cy="4" r="7" fill="#2A1D16"/><path d="M86 34 C 90 20, 96 10, 104 4" fill="none" stroke="#2A1D16" stroke-width="4.5" stroke-linecap="round"/><circle cx="105" cy="4" r="7" fill="#2A1D16"/></g>
+    <circle cx="70" cy="66" r="40" fill="#F7EBD9" stroke="#2A1D16" stroke-width="4"/>
+    <ellipse cx="57" cy="60" rx="5.5" ry="7.5" fill="#2A1D16"/><ellipse cx="83" cy="60" rx="5.5" ry="7.5" fill="#2A1D16"/>
+    <circle cx="59" cy="57" r="2" fill="#fff"/><circle cx="85" cy="57" r="2" fill="#fff"/>
+    <ellipse cx="46" cy="76" rx="7" ry="4.5" fill="#E9A38A"/><ellipse cx="94" cy="76" rx="7" ry="4.5" fill="#E9A38A"/>
+    <path d="M60 78 Q 70 92, 80 78 Z" fill="#7A2E1C" stroke="#2A1D16" stroke-width="2.6" stroke-linejoin="round"/>
+  </symbol>
+</svg>
+
+<div class="intro" aria-hidden="true"></div>
+
+<header class="barra" id="barra">
+  <a class="barra__logo" href="#top" aria-label="Bicho, inicio"><img src="img/bicho.svg" alt="" width="88" height="26"></a>
+  <nav class="barra__links" aria-label="Secciones">
+    <a href="#brunch">Bicho brunch</a><a href="#carta">La carta</a><a href="#paquete">Café en paquete</a><a href="#espacio">Espacio Artigas</a><a href="#locales">Los tres Bichos</a>
+  </nav>
+  <div class="barra__der">
+    <button class="btn icono" type="button" data-kit-open="carrito" aria-label="Ver tu pedido"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="barra__n" id="barraN" hidden>0</span></button>
+    <button class="btn barra__menu" id="abrirMenu" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+  </div>
+</header>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menú" hidden>
+  <div class="menu__top"><img src="img/bicho.svg" alt="Bicho" width="88" height="26"><button class="btn" id="cerrarMenu" type="button">Cerrar</button></div>
+  <div class="menu__grid">
+    <ul class="menu__links">
+      <li><a href="#brunch">El bicho brunch</a></li>
+      <li><a href="#carta">La carta</a></li>
+      <li><a href="#paquete">Café en paquete</a></li>
+      <li><a href="#espacio">Espacio Artigas</a></li>
+      <li><a href="#locales">Los tres Bichos</a></li>
+    </ul>
+    <ul class="locales-lista" data-locales></ul>
+  </div>
+</div>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" aria-label="Bicho, café de especialidad">
+    <div class="sello" style="--d:4" aria-label="Nominados a The World's 100 Best Coffee Shops 2026">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="aro" d="M60 60 m-47 0 a47 47 0 1 1 94 0 a47 47 0 1 1 -94 0"/></defs><circle cx="60" cy="60" r="58" fill="none" stroke="currentColor" stroke-width="2"/><text font-size="10.2" font-weight="700" letter-spacing="2.1" fill="currentColor" font-family="Hanken Grotesk"><textPath href="#aro">NOMINADOS · THE WORLD'S 100 BEST COFFEE SHOPS ·</textPath></text></svg>
+      <b>2026<small>top 100</small></b>
+    </div>
+    <h1 class="palabra" aria-label="bicho" id="palabra">
+      <span class="renglon"><span class="l" style="--d:0"><svg class="g" viewBox="0 -800 609 816" style="width:0.609em" aria-hidden="true"><path transform="scale(1,-1)" d="M76 530Q76 557 72.5 582.0Q69 607 57.0 624.5Q45 642 17 645Q5 646 5 658V692Q5 698 8.5 700.5Q12 703 19 705Q99 731 143.0 757.0Q187 783 207 798Q210 800 212 800H213Q215 800 215 798V464Q229 484 261.5 498.5Q294 513 336 513Q377 513 419.5 499.0Q462 485 498.0 454.0Q534 423 556.5 372.5Q579 322 579 249Q579 173 547.5 113.5Q516 54 457.0 20.5Q398 -13 317 -13Q251 -13 196.0 9.5Q141 32 108.5 82.5Q76 133 76 215ZM215 194Q215 145 231.0 114.0Q247 83 273.0 68.0Q299 53 327 53Q376 53 402.5 76.5Q429 100 439.5 138.0Q450 176 450 217Q450 313 409.5 369.0Q369 425 292 425Q250 425 215 399Z"/></svg></span><span class="l" style="--d:1"><svg class="g" viewBox="0 -800 347 816" style="width:0.347em" aria-hidden="true"><path transform="scale(1,-1)" d="M317 60Q332 60 332 45V15Q332 0 315 0H32Q15 0 15 15V45Q15 60 30 60H32Q69 60 86.5 87.5Q104 115 104 155V261Q104 284 100.5 307.0Q97 330 85.0 347.0Q73 364 45 367Q33 368 33 380V414Q33 420 37.0 422.5Q41 425 48 427Q127 453 169.5 480.5Q212 508 232 529Q234 531 236 531H239Q241 531 241 529V156Q241 116 259.0 88.0Q277 60 314 60Z"/></svg><span class="punto"><img src="img/latte106.webp" width="560" height="560" alt="" fetchpriority="high"></span></span></span>
+      <span class="renglon"><span class="l" style="--d:2"><svg class="g" viewBox="0 -800 514 816" style="width:0.514em" aria-hidden="true"><path transform="scale(1,-1)" d="M472 135Q480 129 480 122Q480 120 478 114Q449 50 392.5 18.5Q336 -13 269 -13Q213 -13 167.0 11.5Q121 36 89.0 77.0Q57 118 42.0 169.0Q27 220 31 274Q38 357 77.0 410.0Q116 463 171.5 488.0Q227 513 283 513Q349 513 390.0 493.0Q431 473 453.0 441.0Q475 409 483 374Q484 370 484 367Q484 359 472 356L357 326Q351 324 348 324Q341 324 341 331Q341 335 341.5 339.0Q342 343 342 350Q342 382 322.0 407.0Q302 432 260 432Q222 432 200.0 408.0Q178 384 168.5 346.5Q159 309 159 268Q159 219 172.0 175.0Q185 131 214.5 103.5Q244 76 295 76Q335 76 369.0 95.5Q403 115 425 149Q429 156 437 156Q442 156 446 153Z"/></svg></span><span class="l" style="--d:3" id="lh"><svg class="g" viewBox="0 -800 681 816" style="width:0.681em" aria-hidden="true"><path transform="scale(1,-1)" d="M656 60Q671 60 671 45V15Q671 0 656 0H384Q369 0 369 15V45Q369 60 384 60H387Q415 60 427.0 87.5Q439 115 439 155V326Q439 376 426.0 400.5Q413 425 367 425Q330 425 294.5 403.0Q259 381 245 349V155Q245 115 263.5 87.5Q282 60 319 60H321Q336 60 336 45V15Q336 0 321 0H30Q15 0 15 15V45Q15 60 30 60H32Q69 60 87.0 87.5Q105 115 105 155V530Q105 557 101.5 582.0Q98 607 86.0 624.5Q74 642 46 645Q34 646 34 658V692Q34 698 37.5 700.5Q41 703 48 705Q95 721 143.5 743.0Q192 765 236 798Q239 800 241 800H242Q244 800 244 798V414Q253 432 274.5 455.0Q296 478 330.0 495.5Q364 513 410 513Q457 513 495.5 498.0Q534 483 557.0 445.5Q580 408 580 340V155Q580 115 598.0 87.5Q616 60 653 60Z"/></svg><span class="posado" id="posado" role="button" tabindex="0" aria-label="El bicho saluda"><svg class="bichito" viewBox="0 0 140 110"><use href="#bichito"/></svg><span class="globo">¡Nos picó el bicho del café!</span></span></span><span class="l" style="--d:4"><svg class="g" viewBox="0 -800 574 816" style="width:0.574em" aria-hidden="true"><path transform="scale(1,-1)" d="M281 513Q338 513 386.5 490.5Q435 468 470.0 429.5Q505 391 524.5 343.5Q544 296 544 245Q544 171 509.0 112.5Q474 54 417.0 20.5Q360 -13 293 -13Q236 -13 188.0 9.0Q140 31 104.5 68.5Q69 106 49.5 154.5Q30 203 30 256Q30 329 64.0 387.0Q98 445 155.0 479.0Q212 513 281 513ZM324 68Q343 68 366.0 78.0Q389 88 406.5 113.0Q424 138 424 182Q424 217 410.5 259.5Q397 302 373.5 341.5Q350 381 318.5 406.5Q287 432 250 432Q209 432 179.0 401.5Q149 371 149 318Q149 284 162.5 241.0Q176 198 199.5 158.5Q223 119 255.0 93.5Q287 68 324 68Z"/></svg></span></span>
+    </h1>
+    <div class="hero__bajo">
+      <p class="cde" style="--d:0">Café de especialidad</p>
+      <p class="barrios" style="--d:1">Palermo · Recoleta · Villa Pueyrredón</p>
+      <div class="acciones" style="--d:2">
+        <a class="btn btn--lleno" href="#carta">Pedí y pasá a buscar</a>
+        <a class="btn" href="#locales">Los tres Bichos <span class="pasos" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- WOW: EL BICHO BRUNCH -->
+  <section class="wow" id="brunch" aria-label="El bicho brunch">
+    <div class="wow__tit rv">
+      <p class="eyebrow">Bicho brunch · para dos</p>
+      <h2>Este bicho es un brunch.</h2>
+      <p>Seis platos en fila, como un bicho de verdad. Agarralo de un plato y paseálo; tocá cada uno para ver qué trae y elegir.</p>
+    </div>
+    <div class="escena rv" id="escena">
+      <canvas id="rastro" aria-hidden="true"></canvas>
+      <div id="cuerpo"></div>
+      <div class="pista" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11V5a2 2 0 0 1 4 0v6m0-2a2 2 0 0 1 4 0v3m0-1a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3l-3-5a2 2 0 0 1 3-2l2 2"/></svg>Arrastrá el bicho · tocá un plato</div>
+      <div class="ficha" id="ficha" role="dialog" aria-modal="false" aria-labelledby="fNom">
+        <div class="ficha__foto"><img id="fFoto" src="img/latte145.webp" width="520" height="520" alt="" loading="lazy"></div>
+        <div class="ficha__txt">
+          <span class="ficha__kick" id="fKick">1 de 6</span>
+          <h3 class="ficha__nom" id="fNom">—</h3>
+          <p class="ficha__desc" id="fDesc">—</p>
+          <div class="chips" id="fChips"></div>
+          <div class="ficha__nav"><button type="button" id="fAnt">‹ Anterior</button><button type="button" id="fSig">Siguiente ›</button></div>
+        </div>
+        <button class="ficha__x" id="fX" type="button" aria-label="Cerrar">✕</button>
+      </div>
+    </div>
+    <div class="wow__pie rv">
+      <p><b id="brunchPrecio">Bicho brunch</b>2 infusiones, 2 jugos, avocado toast, tostado, pan de chocolate o croissant y un roll.</p>
+      <button class="btn btn--lleno" id="sumarBrunch" type="button">Sumar el bicho al pedido</button>
+    </div>
+  </section>
+
+  <!-- CARTA -->
+  <section class="carta" id="carta" aria-label="La carta">
+    <div class="carta__cab rv">
+      <div>
+        <p class="eyebrow">La carta · pedí y pasá a buscar</p>
+        <h2>Lo que sale de la barra.</h2>
+      </div>
+      <p>Elegí en qué Bicho retirás al cerrar el pedido: lo preparan y te avisan. <a href="carta/">La carta completa del QR →</a></p>
+    </div>
+    <div class="carta__marco rv">
+      <div data-kit="carta" id="cartaKit" aria-busy="true"></div>
+      <div class="carta__pasos" id="cartaPasos">
+        <button type="button" class="paso" data-paso="-1"><span aria-hidden="true">‹</span> <span class="paso__txt">Anterior</span></button>
+        <button type="button" class="paso" data-paso="1"><span class="paso__txt">Siguiente</span> <span aria-hidden="true">›</span></button>
+      </div>
+    </div>
+    <p class="carta__nota">Precios de ejemplo para la demo.</p>
+  </section>
+
+  <!-- CAFÉ EN PAQUETE -->
+  <section class="paquete" id="paquete" aria-label="Café en paquete">
+    <div class="paquete__fotos rv">
+      <figure class="redonda grande"><img src="img/paquete153.webp" width="720" height="720" alt="Paquete de Bicho Brasil, tostado por Manifiesto" loading="lazy"></figure>
+      <figure class="redonda chica"><img src="img/paquete142.webp" width="720" height="720" alt="Paquetes de Bicho Brasil en la barra" loading="lazy"></figure>
+    </div>
+    <div class="paquete__txt rv">
+      <p class="eyebrow">Café en paquete</p>
+      <h2>Llevate el bicho a casa.</h2>
+      <p class="grande-p">Bicho Brasil · Bourbon. Notas de chocolate y caramelo, tostado por Manifiesto. 250 g, en grano o molido para tu método.</p>
+      <div class="paquete__pedir">
+        <span class="paquete__precio" id="paquetePrecio"></span>
+        <div class="paquete__molienda" role="radiogroup" aria-label="Molienda" id="molienda">
+          <button type="button" role="radio" aria-checked="true" data-m="grano">En grano</button>
+          <button type="button" role="radio" aria-checked="false" data-m="espresso">Espresso</button>
+          <button type="button" role="radio" aria-checked="false" data-m="filtro">Filtro</button>
+          <button type="button" role="radio" aria-checked="false" data-m="moka">Moka</button>
+        </div>
+        <button type="button" class="btn btn--lleno" id="sumarPaquete">Sumar al pedido</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESPACIO ARTIGAS -->
+  <section class="espacio" id="espacio" aria-label="Espacio privado en Bicho Artigas">
+    <figure class="espacio__foto rv"><img src="img/espacio.webp" width="1154" height="2048" alt="Espacio privado de Bicho Artigas: mesa larga con sillas y ventanales" loading="lazy"></figure>
+    <div class="espacio__txt rv">
+      <p class="eyebrow">Espacio privado · Bicho Artigas</p>
+      <h2>Una mesa para doce, por hora.</h2>
+      <p class="grande-p">Reuniones de trabajo, talleres, cursos, cumpleaños o una jornada de coworking, con el café de la casa al lado.</p>
+      <ul class="datos">
+        <li><b>Hasta 12</b>personas</li>
+        <li><b>Por hora</b>alquiler</li>
+        <li><b>Artigas</b>Villa Pueyrredón</li>
+      </ul>
+      <button type="button" class="btn btn--lleno" data-kit-open="reservas">Consultá el espacio</button>
+    </div>
+  </section>
+
+  <!-- LOCALES -->
+  <section class="locales" id="locales" aria-label="Los tres Bichos">
+    <div class="locales__cab rv">
+      <p class="eyebrow">Los tres Bichos</p>
+      <h2>Elegí tu Bicho.</h2>
+    </div>
+    <div class="locales__grid rv">
+      <div class="locales__tabs" role="tablist" aria-label="Locales" id="localesTabs"></div>
+      <div class="mapa" id="mapa" data-kit-mapa data-lat="-34.5639312" data-lng="-58.4373338" data-zoom="16" data-nombre="Bicho Palermo" data-direccion="Olleros 1637" data-filtro="sepia(.28) saturate(.75) brightness(1.03)" data-globo-alto="76">
+        <template data-kit-mapa-pin><span class="pin"><img src="img/cabeza.svg" alt="" width="64" height="76"></span></template>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="pie__arriba">
+    <img src="img/bicho-claro.svg" alt="Bicho" width="220" height="66" class="pie__logo" loading="lazy">
+    <div class="pie__cols">
+      <div><b>Palermo</b><span>Olleros 1637</span><span>8:30 a 20:30 hs</span></div>
+      <div><b>Recoleta</b><span>Agüero 2039</span><span>8:30 a 20:30 hs</span></div>
+      <div><b>Villa Pueyrredón</b><span>Artigas 4720</span><span>8:00 a 21:00 hs</span></div>
+      <div><b>Seguinos</b><a href="https://instagram.com/bichocafe" target="_blank" rel="noopener">@bichocafe</a><span>Nominados · Top 100 2026</span></div>
+    </div>
+  </div>
+  <p class="credito">Sitio desarrollado por <a href="https://alejomfernandez.com.ar" target="_blank" rel="noopener">Alejo Martín Fernández</a></p>
+</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/intro.js?v=1"></script>
+<script type="module" src="js/app.js?v=1"></script>
+</body>
+</html>

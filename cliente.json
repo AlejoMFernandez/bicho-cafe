@@ -1,0 +1,1435 @@
+{
+ "$schema": "https://raw.githubusercontent.com/AlejoMFernandez/kit-demos/main/docs/cliente.schema.json",
+ "id": "bicho-cafe",
+ "nombre": "Bicho · Café de Especialidad",
+ "pais": "AR",
+ "idioma": "es",
+ "modo": "demo",
+ "whatsapp": "",
+ "instagram": "bichocafe",
+ "prefijoPedido": "BC",
+ "supabase": {
+  "url": "",
+  "anonKey": ""
+ },
+ "marca": {
+  "logo": "img/logo.png",
+  "logoPanel": "img/logo-claro.png",
+  "favicon": "img/favicon.png",
+  "logoClaro": "img/logo-claro.png",
+  "isotipo": "img/isotipo.png",
+  "colores": {
+   "fondo": "#F4EADA",
+   "superficie": "#FBF6EE",
+   "texto": "#5E3A26",
+   "primario": "#5E3A26",
+   "acento": "#A84B27",
+   "borde": "#D9C7AE"
+  },
+  "fuentes": {
+   "titulos": "'Young Serif', Georgia, serif",
+   "texto": "'Hanken Grotesk', system-ui, sans-serif",
+   "googleFonts": "",
+   "css": "css/fuentes.css"
+  },
+  "estilo": {
+   "forma": "redondeada",
+   "sombra": "suave",
+   "borde": "2px",
+   "mayusculas": false
+  }
+ },
+ "modulos": {
+  "carta": true,
+  "carrito": true,
+  "reservas": true,
+  "admin": true
+ },
+ "horarios": {
+  "lun": [
+   [
+    "08:00",
+    "21:00"
+   ]
+  ],
+  "mar": [
+   [
+    "08:00",
+    "21:00"
+   ]
+  ],
+  "mie": [
+   [
+    "08:00",
+    "21:00"
+   ]
+  ],
+  "jue": [
+   [
+    "08:00",
+    "21:00"
+   ]
+  ],
+  "vie": [
+   [
+    "08:00",
+    "21:00"
+   ]
+  ],
+  "sab": [
+   [
+    "08:00",
+    "21:00"
+   ]
+  ],
+  "dom": [
+   [
+    "08:00",
+    "21:00"
+   ]
+  ]
+ },
+ "reservas": {
+  "intervaloMin": 60,
+  "duracionMin": 60,
+  "capacidad": 12,
+  "maxPersonas": 12,
+  "anticipacionMin": 240,
+  "diasAdelante": 45,
+  "ultimoTurnoMin": 60,
+  "cerrados": []
+ },
+ "pedidos": {
+  "salidas": [
+   "mercadopago",
+   "efectivo"
+  ],
+  "tipos": [
+   "retiro"
+  ],
+  "envio": 0,
+  "minimo": 0,
+  "retiroHoy": {
+   "cadaMin": 15,
+   "prepMin": 10,
+   "asap": true
+  },
+  "aviso": "panel"
+ },
+ "pagos": {
+  "mercadopago": {
+   "endpoint": "https://kit-demos-amf.vercel.app/api/mp-preference",
+   "modo": "sandbox"
+  }
+ },
+ "carta": {
+  "categorias": [
+   {
+    "id": "cafe",
+    "nombre": "Café caliente",
+    "orden": 0
+   },
+   {
+    "id": "frio",
+    "nombre": "Café frío",
+    "orden": 1
+   },
+   {
+    "id": "especiales",
+    "nombre": "Especiales",
+    "orden": 2
+   },
+   {
+    "id": "te",
+    "nombre": "Infusiones y bebidas",
+    "orden": 3
+   },
+   {
+    "id": "dulce",
+    "nombre": "Dulce",
+    "orden": 4
+   },
+   {
+    "id": "salado",
+    "nombre": "Salado",
+    "orden": 5
+   },
+   {
+    "id": "combos",
+    "nombre": "Combos",
+    "orden": 6
+   },
+   {
+    "id": "paquete",
+    "nombre": "Café en paquete",
+    "orden": 7
+   }
+  ],
+  "productos": [
+   {
+    "id": "espresso",
+    "categoria": "cafe",
+    "nombre": "Espresso",
+    "descripcion": "Shot de 30 ml de café de especialidad.",
+    "precio": 3900,
+    "orden": 0
+   },
+   {
+    "id": "lungo",
+    "categoria": "cafe",
+    "nombre": "Lungo",
+    "descripcion": "Espresso + agua.",
+    "precio": 4200,
+    "orden": 1
+   },
+   {
+    "id": "americano",
+    "categoria": "cafe",
+    "nombre": "Americano",
+    "descripcion": "Doble shot de espresso + agua.",
+    "precio": 4900,
+    "orden": 2
+   },
+   {
+    "id": "macchiato",
+    "categoria": "cafe",
+    "nombre": "Macchiato",
+    "descripcion": "Shot de espresso + espuma de leche.",
+    "precio": 4500,
+    "opciones": [
+     {
+      "id": "leche",
+      "nombre": "Leche",
+      "valores": [
+       {
+        "id": "entera",
+        "nombre": "Entera"
+       },
+       {
+        "id": "avena",
+        "nombre": "De avena",
+        "precio": 900
+       },
+       {
+        "id": "almendras",
+        "nombre": "De almendras",
+        "precio": 900
+       }
+      ]
+     }
+    ],
+    "orden": 3
+   },
+   {
+    "id": "cortado",
+    "categoria": "cafe",
+    "nombre": "Cortado",
+    "descripcion": "Shot de espresso + leche texturizada.",
+    "precio": 4900,
+    "foto": "img/cort110.webp",
+    "opciones": [
+     {
+      "id": "leche",
+      "nombre": "Leche",
+      "valores": [
+       {
+        "id": "entera",
+        "nombre": "Entera"
+       },
+       {
+        "id": "avena",
+        "nombre": "De avena",
+        "precio": 900
+       },
+       {
+        "id": "almendras",
+        "nombre": "De almendras",
+        "precio": 900
+       }
+      ]
+     }
+    ],
+    "orden": 4
+   },
+   {
+    "id": "magic",
+    "categoria": "cafe",
+    "nombre": "Magic",
+    "descripcion": "Doble shot de espresso + leche texturizada.",
+    "precio": 6400,
+    "opciones": [
+     {
+      "id": "leche",
+      "nombre": "Leche",
+      "valores": [
+       {
+        "id": "entera",
+        "nombre": "Entera"
+       },
+       {
+        "id": "avena",
+        "nombre": "De avena",
+        "precio": 900
+       },
+       {
+        "id": "almendras",
+        "nombre": "De almendras",
+        "precio": 900
+       }
+      ]
+     }
+    ],
+    "orden": 5
+   },
+   {
+    "id": "cappuccino",
+    "categoria": "cafe",
+    "nombre": "Cappuccino",
+    "descripcion": "Shot de espresso + leche + espuma.",
+    "precio": 6200,
+    "foto": "img/cappu161.webp",
+    "opciones": [
+     {
+      "id": "leche",
+      "nombre": "Leche",
+      "valores": [
+       {
+        "id": "entera",
+        "nombre": "Entera"
+       },
+       {
+        "id": "avena",
+        "nombre": "De avena",
+        "precio": 900
+       },
+       {
+        "id": "almendras",
+        "nombre": "De almendras",
+        "precio": 900
+       }
+      ]
+     }
+    ],
+    "orden": 6
+   },
+   {
+    "id": "flat-white",
+    "categoria": "cafe",
+    "nombre": "Flat white",
+    "descripcion": "Doble shot de espresso + leche texturizada.",
+    "precio": 6600,
+    "foto": "img/flat102.webp",
+    "opciones": [
+     {
+      "id": "leche",
+      "nombre": "Leche",
+      "valores": [
+       {
+        "id": "entera",
+        "nombre": "Entera"
+       },
+       {
+        "id": "avena",
+        "nombre": "De avena",
+        "precio": 900
+       },
+       {
+        "id": "almendras",
+        "nombre": "De almendras",
+        "precio": 900
+       }
+      ]
+     }
+    ],
+    "orden": 7
+   },
+   {
+    "id": "latte",
+    "categoria": "cafe",
+    "nombre": "Latte",
+    "descripcion": "Shot de espresso + leche texturizada.",
+    "precio": 6400,
+    "foto": "img/latte145.webp",
+    "opciones": [
+     {
+      "id": "leche",
+      "nombre": "Leche",
+      "valores": [
+       {
+        "id": "entera",
+        "nombre": "Entera"
+       },
+       {
+        "id": "avena",
+        "nombre": "De avena",
+        "precio": 900
+       },
+       {
+        "id": "almendras",
+        "nombre": "De almendras",
+        "precio": 900
+       }
+      ]
+     }
+    ],
+    "etiquetas": [
+     "casa"
+    ],
+    "orden": 8
+   },
+   {
+    "id": "iced-americano",
+    "categoria": "frio",
+    "nombre": "Iced americano",
+    "descripcion": "Doble shot de espresso + agua + hielo.",
+    "precio": 5900,
+    "orden": 9
+   },
+   {
+    "id": "bichotonic",
+    "categoria": "frio",
+    "nombre": "Bichotonic",
+    "descripcion": "Doble shot de espresso + agua tónica + almíbar de limón + hielo.",
+    "precio": 7500,
+    "foto": "img/tonic113.webp",
+    "etiquetas": [
+     "casa"
+    ],
+    "orden": 10
+   },
+   {
+    "id": "americano-orange",
+    "categoria": "frio",
+    "nombre": "Americano orange",
+    "descripcion": "Doble shot de espresso + agua tónica + almíbar de naranja + hielo.",
+    "precio": 7500,
+    "foto": "img/orange124.webp",
+    "orden": 11
+   },
+   {
+    "id": "iced-latte",
+    "categoria": "frio",
+    "nombre": "Iced latte",
+    "descripcion": "Shot de espresso + leche texturizada + hielo.",
+    "precio": 6900,
+    "foto": "img/iced128.webp",
+    "opciones": [
+     {
+      "id": "leche",
+      "nombre": "Leche",
+      "valores": [
+       {
+        "id": "entera",
+        "nombre": "Entera"
+       },
+       {
+        "id": "avena",
+        "nombre": "De avena",
+        "precio": 900
+       },
+       {
+        "id": "almendras",
+        "nombre": "De almendras",
+        "precio": 900
+       }
+      ]
+     }
+    ],
+    "orden": 12
+   },
+   {
+    "id": "iced-flat-white",
+    "categoria": "frio",
+    "nombre": "Iced flat white",
+    "descripcion": "Doble shot de espresso + leche texturizada + hielo.",
+    "precio": 7200,
+    "opciones": [
+     {
+      "id": "leche",
+      "nombre": "Leche",
+      "valores": [
+       {
+        "id": "entera",
+        "nombre": "Entera"
+       },
+       {
+        "id": "avena",
+        "nombre": "De avena",
+        "precio": 900
+       },
+       {
+        "id": "almendras",
+        "nombre": "De almendras",
+        "precio": 900
+       }
+      ]
+     }
+    ],
+    "orden": 13
+   },
+   {
+    "id": "iced-cinnamon",
+    "categoria": "frio",
+    "nombre": "Iced cinnamon latte",
+    "descripcion": "Espresso + leche + almíbar de canela + crema batida + hielo.",
+    "precio": 7900,
+    "orden": 14
+   },
+   {
+    "id": "cappubicho",
+    "categoria": "especiales",
+    "nombre": "Cappubicho",
+    "descripcion": "Shot de espresso + leche + chocolate semiamargo + cacao + canela.",
+    "precio": 7500,
+    "foto": "img/cappu161.webp",
+    "etiquetas": [
+     "casa"
+    ],
+    "orden": 15
+   },
+   {
+    "id": "cinnamon-latte",
+    "categoria": "especiales",
+    "nombre": "Cinnamon latte",
+    "descripcion": "Shot de espresso + leche + almíbar de canela + crema batida.",
+    "precio": 7500,
+    "orden": 16
+   },
+   {
+    "id": "nutelatte",
+    "categoria": "especiales",
+    "nombre": "Nutelatte",
+    "descripcion": "Shot de espresso + leche + Nutella + almíbar de avellanas.",
+    "precio": 7900,
+    "orden": 17
+   },
+   {
+    "id": "chocolatada",
+    "categoria": "especiales",
+    "nombre": "Chocolatada",
+    "descripcion": "Chocolate semiamargo + leche texturizada.",
+    "precio": 6500,
+    "orden": 18
+   },
+   {
+    "id": "te-vainilla",
+    "categoria": "te",
+    "nombre": "Té vainilla",
+    "descripcion": "Hebras de té negro, canela, miel y vainilla.",
+    "precio": 5200,
+    "orden": 19
+   },
+   {
+    "id": "te-verde",
+    "categoria": "te",
+    "nombre": "Té verde",
+    "descripcion": "Hebras de té verde, jengibre, lemongrass y menta.",
+    "precio": 5200,
+    "orden": 20
+   },
+   {
+    "id": "te-chai",
+    "categoria": "te",
+    "nombre": "Té chai",
+    "descripcion": "Té negro, canela, jengibre, cardamomo, anís, clavo de olor y pimienta.",
+    "precio": 5200,
+    "orden": 21
+   },
+   {
+    "id": "te-hibiscus",
+    "categoria": "te",
+    "nombre": "Té hibiscus",
+    "descripcion": "Hibisco, rosa mosqueta, canela, manzana, naranja y clavo de olor.",
+    "precio": 5200,
+    "orden": 22
+   },
+   {
+    "id": "matcha-latte",
+    "categoria": "te",
+    "nombre": "Matcha latte",
+    "descripcion": "Té verde en polvo con leche.",
+    "precio": 7900,
+    "opciones": [
+     {
+      "id": "leche",
+      "nombre": "Leche",
+      "valores": [
+       {
+        "id": "entera",
+        "nombre": "Entera"
+       },
+       {
+        "id": "avena",
+        "nombre": "De avena",
+        "precio": 900
+       },
+       {
+        "id": "almendras",
+        "nombre": "De almendras",
+        "precio": 900
+       }
+      ]
+     }
+    ],
+    "orden": 23
+   },
+   {
+    "id": "limonada-hibiscus",
+    "categoria": "te",
+    "nombre": "Limonada hibiscus",
+    "descripcion": "Limón exprimido, agua, almíbar de jengibre, menta, hibiscus y hielo.",
+    "precio": 6500,
+    "foto": "img/hibis199.webp",
+    "orden": 24
+   },
+   {
+    "id": "limonada",
+    "categoria": "te",
+    "nombre": "Limonada con menta y jengibre",
+    "descripcion": "Limón exprimido, agua, almíbar de jengibre, menta y hielo.",
+    "precio": 6200,
+    "orden": 25
+   },
+   {
+    "id": "exprimido",
+    "categoria": "te",
+    "nombre": "Exprimido de naranja",
+    "descripcion": "Naranjas exprimidas en el momento.",
+    "precio": 6900,
+    "foto": "img/jugo122.webp",
+    "orden": 26
+   },
+   {
+    "id": "agua",
+    "categoria": "te",
+    "nombre": "Agua",
+    "descripcion": "Sin gas o con gas.",
+    "precio": 3200,
+    "orden": 27
+   },
+   {
+    "id": "medialuna",
+    "categoria": "dulce",
+    "nombre": "Medialuna",
+    "descripcion": "De manteca.",
+    "precio": 2400,
+    "orden": 28
+   },
+   {
+    "id": "pan-chocolate",
+    "categoria": "dulce",
+    "nombre": "Pan de chocolate",
+    "descripcion": "Hojaldre de la casa.",
+    "precio": 4900,
+    "foto": "img/pchoc146.webp",
+    "orden": 29
+   },
+   {
+    "id": "canele",
+    "categoria": "dulce",
+    "nombre": "Canelé",
+    "descripcion": "Caramelizado por fuera, cremoso por dentro.",
+    "precio": 4200,
+    "foto": "img/cane075.webp",
+    "opciones": [
+     {
+      "id": "leche",
+      "nombre": "Leche",
+      "valores": [
+       {
+        "id": "entera",
+        "nombre": "Entera"
+       },
+       {
+        "id": "avena",
+        "nombre": "De avena",
+        "precio": 900
+       },
+       {
+        "id": "almendras",
+        "nombre": "De almendras",
+        "precio": 900
+       }
+      ]
+     }
+    ],
+    "orden": 30
+   },
+   {
+    "id": "trufa",
+    "categoria": "dulce",
+    "nombre": "Trufa de cacao, banana y pistacho",
+    "descripcion": "",
+    "precio": 3900,
+    "orden": 31
+   },
+   {
+    "id": "cinnamon-roll",
+    "categoria": "dulce",
+    "nombre": "Cinnamon roll",
+    "descripcion": "Sabores del día: consultá en el local.",
+    "precio": 6500,
+    "foto": "img/roll173.webp",
+    "orden": 32
+   },
+   {
+    "id": "budin",
+    "categoria": "dulce",
+    "nombre": "Budín",
+    "descripcion": "Limón y amapolas, banana y chocolate o zanahoria y maní.",
+    "precio": 4900,
+    "foto": "img/budin114.webp",
+    "opciones": [
+     {
+      "id": "sabor",
+      "nombre": "Sabor",
+      "valores": [
+       {
+        "id": "limon",
+        "nombre": "Limón y amapolas"
+       },
+       {
+        "id": "banana",
+        "nombre": "Banana y chocolate"
+       },
+       {
+        "id": "zanahoria",
+        "nombre": "Zanahoria y maní"
+       }
+      ]
+     }
+    ],
+    "orden": 33
+   },
+   {
+    "id": "alfajor-maicena",
+    "categoria": "dulce",
+    "nombre": "Alfajor de maicena",
+    "descripcion": "",
+    "precio": 3900,
+    "foto": "img/maic092.webp",
+    "orden": 34
+   },
+   {
+    "id": "alfajor-pistacho",
+    "categoria": "dulce",
+    "nombre": "Alfajor de pistacho",
+    "descripcion": "Chocolate blanco y frutos rojos.",
+    "precio": 5200,
+    "foto": "img/alfa213.webp",
+    "orden": 35
+   },
+   {
+    "id": "alfajor-salted",
+    "categoria": "dulce",
+    "nombre": "Alfajor de chocolate y salted caramel",
+    "descripcion": "",
+    "precio": 5200,
+    "foto": "img/alfch100.webp",
+    "orden": 36
+   },
+   {
+    "id": "alfajor-matcha",
+    "categoria": "dulce",
+    "nombre": "Alfajor de matcha",
+    "descripcion": "",
+    "precio": 4900,
+    "orden": 37
+   },
+   {
+    "id": "alfajor-coco",
+    "categoria": "dulce",
+    "nombre": "Alfajor de coco y dulce de leche",
+    "descripcion": "",
+    "precio": 4600,
+    "orden": 38
+   },
+   {
+    "id": "alfacookie",
+    "categoria": "dulce",
+    "nombre": "Alfacookie",
+    "descripcion": "Dulce de leche, almendras y manteca de maní.",
+    "precio": 5900,
+    "orden": 39
+   },
+   {
+    "id": "cookie-nutella",
+    "categoria": "dulce",
+    "nombre": "Cookie NY Nutella",
+    "descripcion": "",
+    "precio": 6500,
+    "foto": "img/cook202.webp",
+    "opciones": [
+     {
+      "id": "leche",
+      "nombre": "Leche",
+      "valores": [
+       {
+        "id": "entera",
+        "nombre": "Entera"
+       },
+       {
+        "id": "avena",
+        "nombre": "De avena",
+        "precio": 900
+       },
+       {
+        "id": "almendras",
+        "nombre": "De almendras",
+        "precio": 900
+       }
+      ]
+     }
+    ],
+    "orden": 40
+   },
+   {
+    "id": "cookie-kinder",
+    "categoria": "dulce",
+    "nombre": "Cookie NY Kinder",
+    "descripcion": "",
+    "precio": 6500,
+    "foto": "img/kinder129.webp",
+    "orden": 41
+   },
+   {
+    "id": "cookie-pistacho",
+    "categoria": "dulce",
+    "nombre": "Cookie NY pistacho",
+    "descripcion": "",
+    "precio": 6900,
+    "foto": "img/pista133.webp",
+    "orden": 42
+   },
+   {
+    "id": "cookie-dubai",
+    "categoria": "dulce",
+    "nombre": "Cookie NY Dubai",
+    "descripcion": "",
+    "precio": 7900,
+    "orden": 43
+   },
+   {
+    "id": "cookie-salted",
+    "categoria": "dulce",
+    "nombre": "Cookie salted caramel, chocolate y maní",
+    "descripcion": "",
+    "precio": 5900,
+    "foto": "img/salted198.webp",
+    "orden": 44
+   },
+   {
+    "id": "cookie-frambuesa",
+    "categoria": "dulce",
+    "nombre": "Cookie frambuesa, chocolate blanco y limón",
+    "descripcion": "",
+    "precio": 5900,
+    "foto": "img/frutos163.webp",
+    "orden": 45
+   },
+   {
+    "id": "brownie",
+    "categoria": "dulce",
+    "nombre": "Brownie",
+    "descripcion": "",
+    "precio": 5900,
+    "orden": 46
+   },
+   {
+    "id": "carrot-cake",
+    "categoria": "dulce",
+    "nombre": "Carrot cake",
+    "descripcion": "",
+    "precio": 8500,
+    "orden": 47
+   },
+   {
+    "id": "lemonie",
+    "categoria": "dulce",
+    "nombre": "Lemonie",
+    "descripcion": "",
+    "precio": 5900,
+    "orden": 48
+   },
+   {
+    "id": "croissant",
+    "categoria": "salado",
+    "nombre": "Croissant",
+    "descripcion": "De manteca.",
+    "precio": 4500,
+    "foto": "img/croi194.webp",
+    "orden": 49
+   },
+   {
+    "id": "chipa",
+    "categoria": "salado",
+    "nombre": "Chipá",
+    "descripcion": "",
+    "precio": 4500,
+    "orden": 50
+   },
+   {
+    "id": "scon-queso",
+    "categoria": "salado",
+    "nombre": "Scon de queso",
+    "descripcion": "",
+    "precio": 4900,
+    "orden": 51
+   },
+   {
+    "id": "roll-parmesano",
+    "categoria": "salado",
+    "nombre": "Roll de queso parmesano y panceta",
+    "descripcion": "",
+    "precio": 6500,
+    "orden": 52
+   },
+   {
+    "id": "medialuna-jyq",
+    "categoria": "salado",
+    "nombre": "Medialuna con jamón y queso",
+    "descripcion": "",
+    "precio": 5900,
+    "orden": 53
+   },
+   {
+    "id": "croissant-jyq",
+    "categoria": "salado",
+    "nombre": "Croissant con jamón y queso",
+    "descripcion": "O queso y tomate.",
+    "precio": 8900,
+    "foto": "img/jyq193.webp",
+    "opciones": [
+     {
+      "id": "relleno",
+      "nombre": "Relleno",
+      "valores": [
+       {
+        "id": "jyq",
+        "nombre": "Jamón y queso"
+       },
+       {
+        "id": "qyt",
+        "nombre": "Queso y tomate"
+       }
+      ]
+     }
+    ],
+    "orden": 54
+   },
+   {
+    "id": "tostado-molde",
+    "categoria": "salado",
+    "nombre": "Tostado de pan de molde",
+    "descripcion": "Jamón y queso o queso y tomate.",
+    "precio": 9500,
+    "foto": "img/tost151.webp",
+    "opciones": [
+     {
+      "id": "relleno",
+      "nombre": "Relleno",
+      "valores": [
+       {
+        "id": "jyq",
+        "nombre": "Jamón y queso"
+       },
+       {
+        "id": "qyt",
+        "nombre": "Queso y tomate"
+       }
+      ]
+     }
+    ],
+    "orden": 55
+   },
+   {
+    "id": "tostado-chipa",
+    "categoria": "salado",
+    "nombre": "Tostado de pan de chipá",
+    "descripcion": "Jamón y queso o queso y tomate.",
+    "precio": 10500,
+    "opciones": [
+     {
+      "id": "relleno",
+      "nombre": "Relleno",
+      "valores": [
+       {
+        "id": "jyq",
+        "nombre": "Jamón y queso"
+       },
+       {
+        "id": "qyt",
+        "nombre": "Queso y tomate"
+       }
+      ]
+     }
+    ],
+    "orden": 56
+   },
+   {
+    "id": "scon-relleno",
+    "categoria": "salado",
+    "nombre": "Scon relleno",
+    "descripcion": "Queso, tomate y albahaca.",
+    "precio": 7500,
+    "orden": 57
+   },
+   {
+    "id": "tostado-miga",
+    "categoria": "salado",
+    "nombre": "Tostado de miga",
+    "descripcion": "Jamón y queso.",
+    "precio": 8500,
+    "orden": 58
+   },
+   {
+    "id": "tostadas",
+    "categoria": "salado",
+    "nombre": "Tostadas",
+    "descripcion": "Con queso crema y mermelada.",
+    "precio": 7500,
+    "orden": 59
+   },
+   {
+    "id": "avocado-toast",
+    "categoria": "salado",
+    "nombre": "Avocado toast",
+    "descripcion": "Pan multicereal, palta, limón, queso crema, tomates cherry, semillas y aceite de oliva.",
+    "precio": 13900,
+    "foto": "img/avo154.webp",
+    "opciones": [
+     {
+      "id": "leche",
+      "nombre": "Leche",
+      "valores": [
+       {
+        "id": "entera",
+        "nombre": "Entera"
+       },
+       {
+        "id": "avena",
+        "nombre": "De avena",
+        "precio": 900
+       },
+       {
+        "id": "almendras",
+        "nombre": "De almendras",
+        "precio": 900
+       }
+      ]
+     }
+    ],
+    "orden": 60
+   },
+   {
+    "id": "yoghurt-bowl",
+    "categoria": "salado",
+    "nombre": "Yoghurt bowl",
+    "descripcion": "Granola, frutos rojos, frutas de estación y miel.",
+    "precio": 10900,
+    "orden": 61
+   },
+   {
+    "id": "combo-medialunas",
+    "categoria": "combos",
+    "nombre": "Café + 2 medialunas",
+    "descripcion": "Sale con americano, cortado o latte.",
+    "precio": 8900,
+    "foto": "img/combo204.webp",
+    "opciones": [
+     {
+      "id": "cafe",
+      "nombre": "Café",
+      "valores": [
+       {
+        "id": "americano",
+        "nombre": "Americano"
+       },
+       {
+        "id": "cortado",
+        "nombre": "Cortado"
+       },
+       {
+        "id": "latte",
+        "nombre": "Latte"
+       }
+      ]
+     }
+    ],
+    "orden": 62
+   },
+   {
+    "id": "combo-budin",
+    "categoria": "combos",
+    "nombre": "Café + budín",
+    "descripcion": "Sale con americano, cortado o latte.",
+    "precio": 9900,
+    "opciones": [
+     {
+      "id": "cafe",
+      "nombre": "Café",
+      "valores": [
+       {
+        "id": "americano",
+        "nombre": "Americano"
+       },
+       {
+        "id": "cortado",
+        "nombre": "Cortado"
+       },
+       {
+        "id": "latte",
+        "nombre": "Latte"
+       }
+      ]
+     }
+    ],
+    "orden": 63
+   },
+   {
+    "id": "combo-tostadas",
+    "categoria": "combos",
+    "nombre": "Café + tostadas",
+    "descripcion": "Con queso crema y mermelada. Sale con americano, cortado o latte.",
+    "precio": 11900,
+    "opciones": [
+     {
+      "id": "cafe",
+      "nombre": "Café",
+      "valores": [
+       {
+        "id": "americano",
+        "nombre": "Americano"
+       },
+       {
+        "id": "cortado",
+        "nombre": "Cortado"
+       },
+       {
+        "id": "latte",
+        "nombre": "Latte"
+       }
+      ]
+     }
+    ],
+    "orden": 64
+   },
+   {
+    "id": "combo-tostado",
+    "categoria": "combos",
+    "nombre": "Café + tostado de pan de molde",
+    "descripcion": "Jamón y queso o queso y tomate. Sale con americano, cortado o latte.",
+    "precio": 13900,
+    "opciones": [
+     {
+      "id": "cafe",
+      "nombre": "Café",
+      "valores": [
+       {
+        "id": "americano",
+        "nombre": "Americano"
+       },
+       {
+        "id": "cortado",
+        "nombre": "Cortado"
+       },
+       {
+        "id": "latte",
+        "nombre": "Latte"
+       }
+      ]
+     }
+    ],
+    "orden": 65
+   },
+   {
+    "id": "bicho-brunch",
+    "categoria": "combos",
+    "nombre": "Bicho brunch · para dos",
+    "descripcion": "2 infusiones a elección + 2 mini jugos de naranja + avocado toast + tostado de pan de molde + pan de chocolate o croissant + un roll dulce o salado.",
+    "precio": 39900,
+    "foto": "img/brunch168.webp",
+    "opciones": [
+     {
+      "id": "inf1",
+      "nombre": "Infusión 1",
+      "valores": [
+       {
+        "id": "latte",
+        "nombre": "Latte"
+       },
+       {
+        "id": "cappuccino",
+        "nombre": "Cappuccino"
+       },
+       {
+        "id": "flat-white",
+        "nombre": "Flat white"
+       }
+      ]
+     },
+     {
+      "id": "inf2",
+      "nombre": "Infusión 2",
+      "valores": [
+       {
+        "id": "latte",
+        "nombre": "Latte"
+       },
+       {
+        "id": "cappuccino",
+        "nombre": "Cappuccino"
+       },
+       {
+        "id": "flat-white",
+        "nombre": "Flat white"
+       }
+      ]
+     },
+     {
+      "id": "tostado",
+      "nombre": "Tostado",
+      "valores": [
+       {
+        "id": "jyq",
+        "nombre": "Jamón y queso"
+       },
+       {
+        "id": "qyt",
+        "nombre": "Queso y tomate"
+       }
+      ]
+     },
+     {
+      "id": "hojaldre",
+      "nombre": "Hojaldre",
+      "valores": [
+       {
+        "id": "pan-chocolate",
+        "nombre": "Pan de chocolate"
+       },
+       {
+        "id": "croissant",
+        "nombre": "Croissant"
+       }
+      ]
+     },
+     {
+      "id": "roll",
+      "nombre": "Roll",
+      "valores": [
+       {
+        "id": "dulce",
+        "nombre": "Dulce"
+       },
+       {
+        "id": "salado",
+        "nombre": "Salado"
+       }
+      ]
+     }
+    ],
+    "orden": 66
+   },
+   {
+    "id": "bicho-brasil",
+    "categoria": "paquete",
+    "nombre": "Bicho Brasil · Bourbon 250 g",
+    "descripcion": "Notas de chocolate y caramelo. Tostado por Manifiesto. En grano o molido para tu método.",
+    "precio": 24000,
+    "foto": "img/paquete153.webp",
+    "opciones": [
+     {
+      "id": "molienda",
+      "nombre": "Molienda",
+      "valores": [
+       {
+        "id": "grano",
+        "nombre": "En grano"
+       },
+       {
+        "id": "espresso",
+        "nombre": "Espresso"
+       },
+       {
+        "id": "filtro",
+        "nombre": "Filtro"
+       },
+       {
+        "id": "moka",
+        "nombre": "Moka"
+       }
+      ]
+     }
+    ],
+    "orden": 67
+   }
+  ]
+ },
+ "textos": {
+  "tuPedido": "Tu bicho",
+  "reservarMesa": "Reservá el espacio de Artigas",
+  "confirmarReserva": "Pedir el espacio",
+  "reservaLista": "¡Espacio pedido!",
+  "reservaListaSub": "{personas} · {dia} a las {hora} en Bicho Artigas. Te confirmamos la disponibilidad.",
+  "porEfectivo": "Pagás en el local",
+  "porEfectivoSubSin": "Al retirar, como prefieras",
+  "pedidoListoPanel": "Pedido {codigo}: ya lo ven en la barra. Te avisamos cuando esté listo."
+ },
+ "cartaQR": true,
+ "sucursales": [
+  {
+   "id": "palermo",
+   "nombre": "Palermo",
+   "direccion": "Olleros 1637",
+   "barrio": "Palermo",
+   "whatsapp": "",
+   "horarios": {
+    "lun": [
+     [
+      "08:30",
+      "20:30"
+     ]
+    ],
+    "mar": [
+     [
+      "08:30",
+      "20:30"
+     ]
+    ],
+    "mie": [
+     [
+      "08:30",
+      "20:30"
+     ]
+    ],
+    "jue": [
+     [
+      "08:30",
+      "20:30"
+     ]
+    ],
+    "vie": [
+     [
+      "08:30",
+      "20:30"
+     ]
+    ],
+    "sab": [
+     [
+      "08:30",
+      "20:30"
+     ]
+    ],
+    "dom": [
+     [
+      "08:30",
+      "20:30"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "recoleta",
+   "nombre": "Recoleta",
+   "direccion": "Agüero 2039",
+   "barrio": "Recoleta",
+   "whatsapp": "",
+   "horarios": {
+    "lun": [
+     [
+      "08:30",
+      "20:30"
+     ]
+    ],
+    "mar": [
+     [
+      "08:30",
+      "20:30"
+     ]
+    ],
+    "mie": [
+     [
+      "08:30",
+      "20:30"
+     ]
+    ],
+    "jue": [
+     [
+      "08:30",
+      "20:30"
+     ]
+    ],
+    "vie": [
+     [
+      "08:30",
+      "20:30"
+     ]
+    ],
+    "sab": [
+     [
+      "08:30",
+      "20:30"
+     ]
+    ],
+    "dom": [
+     [
+      "08:30",
+      "20:30"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "artigas",
+   "nombre": "Villa Pueyrredón",
+   "direccion": "Av. Gral. Gervasio Artigas 4720",
+   "barrio": "Villa Pueyrredón",
+   "whatsapp": "",
+   "horarios": {
+    "lun": [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ],
+    "mar": [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ],
+    "mie": [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ],
+    "jue": [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ],
+    "vie": [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ],
+    "sab": [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ],
+    "dom": [
+     [
+      "08:00",
+      "21:00"
+     ]
+    ]
+   }
+  }
+ ]
+}
