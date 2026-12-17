@@ -46,26 +46,42 @@ let W = 0, Hh = 0, R = [], segs = [], P = [];
 const dpr = Math.min(2, devicePixelRatio || 1);
 function medir() {
   W = esc_.clientWidth; Hh = esc_.clientHeight; cv.width = W * dpr; cv.height = Hh * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const base = W < 640 ? Math.min(W / 4.6, Hh / 4.4, 92) : Math.min(W / 7.6, Hh / 3.2, 172);
+  const base = W < 640 ? Math.min(W / 5.2, Hh / 5, 80) : Math.min(W / 7.6, Hh / 3.2, 172);
   R = PLATOS.map((_, i) => i === 0 ? base * .52 : base * (.62 - .035 * (i - 1)));
 }
 function armar() {
   medir();
   cuerpo.innerHTML = PLATOS.map((p, i) => i === 0
-    ? `<div class="seg cabeza" data-i="0" style="z-index:30" role="button" tabindex="0" aria-label="Cabeza del bicho: ver los platos"><svg viewBox="30 26 80 80" aria-hidden="true"><use href="#cabeza"/></svg></div>`
+    ? `<div class="seg cabeza" data-i="0" style="z-index:30" role="button" tabindex="0" aria-label="Cabeza del bicho: ver los platos"><svg viewBox="0 0 80 80" aria-hidden="true"><use href="#cabeza"/></svg></div>`
     : `<div class="seg" data-i="${i}" style="z-index:${30 - i}" role="button" tabindex="0" aria-label="${esc(p.n)}"><span class="pt i"></span><span class="pt d"></span><div class="plato"><img src="img/${p.op[elec[i]][2]}.webp" alt="" width="420" height="420" loading="lazy" draggable="false"></div></div>`).join('');
   segs = $$('.seg', cuerpo);
   segs.forEach((s, i) => { const d = R[i] * 2; s.style.width = d + 'px'; s.style.height = d + 'px'; });
   // arranca enroscado en una S suave, adentro de la escena
-  P = PLATOS.map((_, i) => { const a = i * .7; return { x: W * .5 + Math.cos(a) * Math.min(W * .3, 260) * (1 - i * .06), y: Hh * .42 + Math.sin(a) * Hh * .22 }; });
+  colocar();
 }
 let tgt = { x: 0, y: 0 }, drag = false, quieto = false, t = 0, ultima = null, lado = 1, tilt = 0, enPantalla = false, last = 0;
+// el bicho queda quieto, en una curva suave y centrada: así cada plato se toca fácil
+function colocar() {
+  const vert = W < 640, n = PLATOS.length;
+  const gaps = PLATOS.map((_, i) => i ? (R[i - 1] + R[i]) * .86 : 0);
+  const largo = gaps.reduce((a, b) => a + b, 0);
+  // eje principal: de la cabeza a la cola, con margen para antenas, patitas y la pista de abajo
+  const m0 = R[0] * (vert ? 2.6 : 1.6), L = vert ? Math.min(largo, Hh - m0 - 100) : Math.min(largo, W - 2 * m0);
+  const cur = (u, A) => vert ? { x: W / 2 + Math.sin(u * Math.PI * 2) * A, y: m0 + u * L } : { x: W / 2 + L / 2 - u * L, y: Hh * .47 + Math.sin(u * Math.PI * 1.6 + .5) * A };
+  const largoCurva = (A) => { let s = 0, p = cur(0, A); for (let k = 1; k <= 200; k++) { const q = cur(k / 200, A); s += Math.hypot(q.x - p.x, q.y - p.y); p = q; } return s; };
+  // busca la amplitud de la onda para que el bicho entre justo en el eje
+  let lo = 0, hi = vert ? W * .32 : Hh * .3;
+  for (let it = 0; it < 24; it++) { const A = (lo + hi) / 2; largoCurva(A) < largo ? lo = A : hi = A; }
+  const A = lo; P = [cur(0, A)];
+  let s = 0, acum = 0, p = cur(0, A), k = 0;
+  for (let i = 1; i < n; i++) { acum += gaps[i]; while (s < acum && k < 2000) { k++; const q = cur(k / 2000, A); s += Math.hypot(q.x - p.x, q.y - p.y); p = q; } P.push({ ...p }); }
+  tgt = { ...P[0] };
+}
 function vagar(dt) { t += dt * .00042; const c = W < 640; tgt.x = W * (.5 + (c ? .24 : .3) * Math.sin(t * 1.3)); tgt.y = Hh * (.46 + (c ? .28 : .2) * Math.sin(t * 2.1 + 1)); }
 function paso(now) {
   requestAnimationFrame(paso);
   if (!enPantalla) { last = now; return; }
   const dt = Math.min(50, now - (last || now)); last = now;
-  if (!drag && !quieto && !reducir) vagar(dt);
   const h = P[0]; let mov = 0, vx = 0;
   if (!quieto || drag) {
     const dx = tgt.x - h.x, dy = tgt.y - h.y, dist = Math.hypot(dx, dy), vmax = drag ? 18 : 1.6 * (dt / 16);
@@ -99,9 +115,9 @@ esc_.addEventListener('pointermove', e => {
   if (down) {
     if (!down.moved && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 8) { down.moved = true; drag = true; quieto = false; cerrarFicha(); esc_.classList.add('agarrado', 'usada'); }
     if (drag) tgt = local(e);
-  } else if (e.pointerType === 'mouse' && !quieto) { tgt = local(e); t = Math.asin(Math.max(-1, Math.min(1, (tgt.x / W - .5) / .32))) / 1.3; }
+  }
 });
-const soltar = () => { if (!down) return; if (!down.moved) abrirFicha(down.i || 1); drag = false; down = null; esc_.classList.remove('agarrado'); };
+const soltar = () => { if (!down) return; if (down.moved) tgt = { ...P[0] }; if (!down.moved) abrirFicha(down.i || 1); drag = false; down = null; esc_.classList.remove('agarrado'); };
 esc_.addEventListener('pointerup', soltar);
 esc_.addEventListener('pointercancel', () => { drag = false; down = null; esc_.classList.remove('agarrado'); });
 cuerpo.addEventListener('keydown', e => { const s = e.target.closest('.seg'); if (s && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); abrirFicha(+s.dataset.i || 1); } });
@@ -129,7 +145,7 @@ $('#fChips').addEventListener('click', e => {
   const im = segs[actual].querySelector('img'), src = `img/${PLATOS[actual].op[elec[actual]][2]}.webp`;
   if (!im.src.endsWith(src)) { im.style.opacity = 0; setTimeout(() => { im.onload = () => (im.style.opacity = 1); im.src = src; }, 200); }
 });
-let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { const old = W; medir(); segs.forEach((s, i) => { const d = R[i] * 2; s.style.width = d + 'px'; s.style.height = d + 'px'; }); if (old) P.forEach(p => { p.x *= W / old; }); }, 150); });
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { const old = W; medir(); segs.forEach((s, i) => { const d = R[i] * 2; s.style.width = d + 'px'; s.style.height = d + 'px'; }); colocar(); }, 150); });
 armar(); requestAnimationFrame(paso);
 
 /* ---------- los tres Bichos: horario, abierto ahora y mapa ---------- */

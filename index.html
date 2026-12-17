@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="css/fuentes.css?v=1">
 <link rel="stylesheet" href="kit/kit.css?v=1">
 <link rel="stylesheet" href="kit/mapa.css?v=1">
-<link rel="stylesheet" href="css/style.css?v=1">
+<link rel="stylesheet" href="css/style.css?v=2">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -47,7 +47,7 @@
       <path d="M97 72 Q 105 84, 114 72 Z" fill="#7A2E1C" stroke="#5E3A26" stroke-width="2.5" stroke-linejoin="round"/>
     </g>
   </symbol>
-  <symbol id="cabeza" viewBox="30 26 80 80">
+  <symbol id="cabeza" viewBox="30 26 80 80" overflow="visible" style="overflow:visible">
     <g class="antenas"><path d="M54 34 C 50 20, 44 10, 36 4" fill="none" stroke="#2A1D16" stroke-width="4.5" stroke-linecap="round"/><circle cx="35" cy="4" r="7" fill="#2A1D16"/><path d="M86 34 C 90 20, 96 10, 104 4" fill="none" stroke="#2A1D16" stroke-width="4.5" stroke-linecap="round"/><circle cx="105" cy="4" r="7" fill="#2A1D16"/></g>
     <circle cx="70" cy="66" r="40" fill="#F7EBD9" stroke="#2A1D16" stroke-width="4"/>
     <ellipse cx="57" cy="60" rx="5.5" ry="7.5" fill="#2A1D16"/><ellipse cx="83" cy="60" rx="5.5" ry="7.5" fill="#2A1D16"/>
@@ -110,12 +110,12 @@
     <div class="wow__tit rv">
       <p class="eyebrow">Bicho brunch · para dos</p>
       <h2>Este bicho es un brunch.</h2>
-      <p>Seis platos en fila, como un bicho de verdad. Agarralo de un plato y paseálo; tocá cada uno para ver qué trae y elegir.</p>
+      <p>Seis platos en fila, como un bicho de verdad. Tocá cada plato para ver qué trae y elegir; si querés, agarralo y cambialo de lugar.</p>
     </div>
     <div class="escena rv" id="escena">
       <canvas id="rastro" aria-hidden="true"></canvas>
       <div id="cuerpo"></div>
-      <div class="pista" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11V5a2 2 0 0 1 4 0v6m0-2a2 2 0 0 1 4 0v3m0-1a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3l-3-5a2 2 0 0 1 3-2l2 2"/></svg>Arrastrá el bicho · tocá un plato</div>
+      <div class="pista" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 11V5a2 2 0 0 1 4 0v6m0-2a2 2 0 0 1 4 0v3m0-1a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a7 7 0 0 1-6-3l-3-5a2 2 0 0 1 3-2l2 2"/></svg>Tocá un plato del bicho</div>
       <div class="ficha" id="ficha" role="dialog" aria-modal="false" aria-labelledby="fNom">
         <div class="ficha__foto"><img id="fFoto" src="img/latte145.webp" width="520" height="520" alt="" loading="lazy"></div>
         <div class="ficha__txt">
@@ -222,6 +222,6 @@
 <div class="toast" id="toast" role="status"></div>
 
 <script src="js/intro.js?v=1"></script>
-<script type="module" src="js/app.js?v=1"></script>
+<script type="module" src="js/app.js?v=2"></script>
 </body>
 </html>
